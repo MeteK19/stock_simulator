@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.stocksimulator.ui.MainController"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+
+    <Label fx:id="balanceLabel" text="Balance: $0" />
+
+    <TableView fx:id="stockTable">
+        <columns>
+            <TableColumn fx:id="symbolColumn" text="Symbol" prefWidth="100"/>
+            <TableColumn fx:id="priceColumn" text="Price" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <TextField fx:id="quantityField" promptText="Quantity"/>
+        <Button text="Buy" onAction="#buyStock"/>
+        <Button text="Sell" onAction="#sellStock"/>
+    </HBox>
+
+    <Label text="Portfolio:"/>
+    <TableView fx:id="portfolioTable">
+        <columns>
+            <TableColumn fx:id="portfolioSymbolColumn" text="Symbol" prefWidth="100"/>
+            <TableColumn fx:id="portfolioQuantityColumn" text="Quantity" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+</VBox>
